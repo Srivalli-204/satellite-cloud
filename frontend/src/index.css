@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark Theme (default) ── */
+:root, [data-theme="dark"] {
+  --bg:           #020817;
+  --bg-secondary: #0d1b2e;
+  --surface:      rgba(255, 255, 255, 0.04);
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-teal:  rgba(0, 212, 180, 0.3);
+  --teal:         #00d4b4;
+  --text-primary: #e8f4f8;
+  --text-muted:   #7fa8c4;
+  --text-dim:     #4a6b85;
+  --nav-bg:       rgba(2, 8, 23, 0.85);
+  --glass-bg:     rgba(255, 255, 255, 0.04);
+  --card-hover:   rgba(255, 255, 255, 0.07);
+  --toggle-track: rgba(255,255,255,0.1);
+  --toggle-icon:  "🌙";
+}
+
+/* ── Light Theme ── */
+[data-theme="light"] {
+  --bg:           #f0f6ff;
+  --bg-secondary: #ddeeff;
+  --surface:      rgba(255, 255, 255, 0.75);
+  --border:       rgba(0, 0, 0, 0.08);
+  --border-teal:  rgba(0, 160, 140, 0.4);
+  --teal:         #007f6e;
+  --text-primary: #0a1628;
+  --text-muted:   #2d5470;
+  --text-dim:     #5a7a90;
+  --nav-bg:       rgba(240, 246, 255, 0.9);
+  --glass-bg:     rgba(255, 255, 255, 0.65);
+  --card-hover:   rgba(0, 212, 180, 0.08);
+  --toggle-track: rgba(0, 0, 0, 0.08);
+  --toggle-icon:  "☀️";
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4b4 0%, #60a5fa 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism panels */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* Animated orbital background blobs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d4b4, #60a5fa);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* Scan line animation */
+@keyframes scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,180,0.8), transparent);
+  animation: scan 2s linear infinite;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* Spin animation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse */
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Drift animation for blobs */
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(40px, 60px); }
+}
